@@ -1,5 +1,15 @@
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, Folder, LayoutGrid, Menu, Search } from 'lucide-react';
+import {
+    BarChart3,
+    BookOpen,
+    Box,
+    Folder,
+    LayoutGrid,
+    MapPin,
+    Menu,
+    Repeat,
+    Search,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -34,7 +44,7 @@ import { UserMenuContent } from '@/components/user-menu-content';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useInitials } from '@/hooks/use-initials';
 import { cn, toUrl } from '@/lib/utils';
-import { dashboard } from '@/routes';
+import { dashboard, inventory, warehouseLocations, transfers, stockTransactions, reports } from '@/routes';
 import type { BreadcrumbItem, NavItem } from '@/types';
 
 type Props = {
@@ -69,6 +79,31 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
             title: 'Dashboard',
             href: dashboardUrl,
             icon: LayoutGrid,
+        },
+        {
+            title: 'Inventory',
+            href: inventory(currentTeam?.slug),
+            icon: Box,
+        },
+        {
+            title: 'Warehouse Locations',
+            href: warehouseLocations(currentTeam?.slug),
+            icon: MapPin,
+        },
+        {
+            title: 'Transfers',
+            href: transfers(currentTeam?.slug),
+            icon: Repeat,
+        },
+        {
+            title: 'Stock Transactions',
+            href: stockTransactions(currentTeam?.slug),
+            icon: Box,
+        },
+        {
+            title: 'Reports',
+            href: reports(currentTeam?.slug),
+            icon: BarChart3,
         },
     ];
 

@@ -1,5 +1,14 @@
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import {
+    BarChart3,
+    Box,
+    LayoutGrid,
+    MapPin,
+    Repeat,
+    Archive,
+    BookOpen,
+    FolderGit2,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -14,7 +23,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
+import { dashboard, inventory, warehouseLocations, transfers, stockTransactions, reports } from '@/routes';
 import type { NavItem } from '@/types';
 
 export function AppSidebar() {
@@ -28,6 +37,31 @@ export function AppSidebar() {
             title: 'Dashboard',
             href: dashboardUrl,
             icon: LayoutGrid,
+        },
+        {
+            title: 'Inventory',
+            href: inventory(page.props.currentTeam?.slug),
+            icon: Box,
+        },
+        {
+            title: 'Warehouse Locations',
+            href: warehouseLocations(page.props.currentTeam?.slug),
+            icon: MapPin,
+        },
+        {
+            title: 'Transfers',
+            href: transfers(page.props.currentTeam?.slug),
+            icon: Repeat,
+        },
+        {
+            title: 'Stock Transactions',
+            href: stockTransactions(page.props.currentTeam?.slug),
+            icon: Archive,
+        },
+        {
+            title: 'Reports',
+            href: reports(page.props.currentTeam?.slug),
+            icon: BarChart3,
         },
     ];
 
